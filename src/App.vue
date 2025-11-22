@@ -44,6 +44,14 @@
           <h1>排行</h1>
         </router-link>
       </mt-tab-item>
+      <mt-tab-item>
+        <router-link :to="{ name: 'message' }" tag="div">
+          <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-xiaoxi"></use>
+          </svg>
+          <h1>消息</h1>
+        </router-link>
+      </mt-tab-item>
     </mt-tabbar>
 
     <keep-alive>
@@ -86,7 +94,12 @@ export default {
       this.fag = data;
     },
     getUser() {
-      this.$router.push({ name: "user" });
+      // 检查是否已登录
+      if (this.$store.state.isLogin) {
+        this.$router.push({ name: "user" });
+      } else {
+        this.$router.push({ name: "login" });
+      }
     },
   },
   // watch:{

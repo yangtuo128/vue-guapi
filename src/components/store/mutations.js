@@ -3,7 +3,9 @@ import {
   SET_BOOK,
   BOOK_UPDATE,
   BOOK_userColor,
-  BOOK_userFonts
+  BOOK_userFonts,
+  SET_USER,
+  SET_LOGIN_STATUS
 } from './mutationsType'
 import {
   setStore
@@ -28,5 +30,13 @@ export default {
   [BOOK_userFonts](state, userFonts) {
     state.userFonts = userFonts
     setStore('BOOK_userFonts', state.userFonts)
+  },
+  [SET_USER](state, user) {
+    state.user = user
+    setStore('USER_INFO', state.user)
+  },
+  [SET_LOGIN_STATUS](state, status) {
+    state.isLogin = status
+    setStore('LOGIN_STATUS', state.isLogin)
   }
 }
