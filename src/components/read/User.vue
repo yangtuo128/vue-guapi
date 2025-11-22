@@ -5,7 +5,10 @@
         <img src="../../assets/a.jpg" alt />
       </div>
       <div class="user-name">
-        <p>这个少年不太冷</p>
+        <p>{{ $store.state.user ? $store.state.user.username : '未登录' }}</p>
+      </div>
+      <div v-if="$store.state.isLogin" class="logout-btn">
+        <button @click="logout">退出登录</button>
       </div>
       <div class="mui-card">
         <div class="mui-card-header mui-card-media"></div>
@@ -41,15 +44,21 @@
   </div>
 </template>
 <script>
-// import imgss from 'src/assets/a.jpg'
-// export default {
-//     data () {
-//         return {
-//             imgs:imgss
-
-//         }
-//     }
-// }
+export default {
+  methods: {
+    logout() {
+      // 清除用户信息和登录状态
+      this.$store.commit('SET_USER', null);
+      this.$store.commit('SET_LOGIN_STATUS', false);
+      
+      // 跳转到登录页面
+      this.$router.push('/login');
+      
+      // 提示退出成功
+      this.$toast.success('退出登录成功');
+    }
+  }
+}
 </script>
 <style lang="scss" scope>
 .user {
@@ -75,6 +84,24 @@
       p {
         font-size: 14px;
         color: #333;
+      }
+    }
+    .logout-btn {
+      text-align: center;
+      margin-top: 10px;
+      button {
+        padding: 6px 12px;
+        background-color: #00c98c;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        
+        &:hover {
+          background-color: #00b87f;
+        }
       }
     }
     .mui-card-header.mui-card-media {
