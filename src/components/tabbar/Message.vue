@@ -6,6 +6,7 @@
       <div class="header-buttons">
         <button @click="clearMessages" class="header-btn">清理</button>
         <button @click="managePermissions" class="header-btn">管理</button>
+        <button @click="goToSearchHistory" class="header-btn">搜索历史</button>
       </div>
     </div>
 
@@ -134,6 +135,10 @@ export default {
     managePermissions() {
       // 管理消息权限的逻辑
       alert('消息权限管理');
+    },
+    goToSearchHistory() {
+      // 跳转到搜索历史页面
+      this.$router.push({ name: 'search-history' });
     }
   }
 };
