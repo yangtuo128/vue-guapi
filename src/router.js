@@ -77,7 +77,8 @@ export default new Router({
       component: resolve => require(['./components/read/Search-list'], resolve)
     },
     {      path: '/user',      name: 'user',      component: resolve => require(['./components/read/User'], resolve),      meta: {        keepAlive: true // 缓存      }    },    {      path: '/message',      name: 'message',      component: resolve => require(['./components/tabbar/Message'], resolve),      meta: {        keepAlive: true // 缓存      }    },
-    {      path: '/login',      name: 'login',      component: resolve => require(['./components/read/Login'], resolve)    }
+    {      path: '/login',      name: 'login',      component: resolve => require(['./components/read/Login'], resolve)    },
+    {      path: '/search-history',      name: 'search-history',      component: resolve => require(['./components/read/SearchHistory'], resolve)    }
     // {
     //   path: '/',
     //   name: 'home',

@@ -6,45 +6,56 @@
       :key="item.id"
       class="mui-table-view mui-table-view-striped mui-table-view-condensed"
     >
-      <router-link
-        :to="{ name: 'book', params: { id: item._id } }"
-        class="mui-table-view-cell"
-        tag="li"
-      >
+      <li class="mui-table-view-cell" @click.stop="toggleSelect(item)">
         <div class="mui-table">
-          <div class="mui-table-cell mui-col-xs-10">
-            <img
-              class="mui-media-object mui-pull-left"
-              :src="item.cover"
-              alt
-            />
-            <h4 class="mui-ellipsis">
-              <span>{{ item.title }}</span
-              ><span v-if="item.wordCount" class="wordCount"
-                >{{ item.wordCount | getCount }}字</span
-              >
-            </h4>
-            <div class="cunliu">
-              <h5>{{ item.author }}</h5>
-              <h5>{{ item.retentionRatio }}%读者存留</h5>
+          <!-- 选择框 -->
+          <div class="mui-table-cell mui-col-xs-1 select-cell">
+            <div class="select-box" :class="{ 'selected': item.selected }">
+              <span v-if="item.selected" class="mui-icon mui-icon-checkmarkempty"></span>
             </div>
-            <p class="mui-h6 mss">{{ item.shortIntro }}</p>
           </div>
-          <div class="mui-table-cell mui-col-xs-2 mui-text-right">
-            <p class="m-p1">{{ item.isSerial ? "连载中" : "完结" }}</p>
-            <p v-if="item.majorCate" class="m-p2">{{ item.majorCate }}</p>
-            <p class="m-p1">{{ item.cat || item.minorCate }}</p>
-            <p class="m-p2">
-              <span>{{
-                item.latelyFollower > 1000
-                  ? parseInt(item.latelyFollower / 1000) + "k"
-                  : item.latelyFollower
-              }}</span
-              >人气
-            </p>
-          </div>
+          <!-- 书籍信息 -->
+          <router-link
+            :to="{ name: 'book', params: { id: item._id } }"
+            class="mui-table-cell mui-col-xs-11"
+            tag="div"
+          >
+            <div class="mui-table">
+              <div class="mui-table-cell mui-col-xs-10">
+                <img
+                  class="mui-media-object mui-pull-left"
+                  :src="item.cover"
+                  alt
+                />
+                <h4 class="mui-ellipsis">
+                  <span>{{ item.title }}</span
+                  ><span v-if="item.wordCount" class="wordCount"
+                    >{{ item.wordCount | getCount }}字</span
+                  >
+                </h4>
+                <div class="cunliu">
+                  <h5>{{ item.author }}</h5>
+                  <h5>{{ item.retentionRatio }}%读者存留</h5>
+                </div>
+                <p class="mui-h6 mss">{{ item.shortIntro }}</p>
+              </div>
+              <div class="mui-table-cell mui-col-xs-2 mui-text-right">
+                <p class="m-p1">{{ item.isSerial ? "连载中" : "完结" }}</p>
+                <p v-if="item.majorCate" class="m-p2">{{ item.majorCate }}</p>
+                <p class="m-p1">{{ item.cat || item.minorCate }}</p>
+                <p class="m-p2">
+                  <span>{{
+                    item.latelyFollower > 1000
+                      ? parseInt(item.latelyFollower / 1000) + "k"
+                      : item.latelyFollower
+                  }}</span
+                  >人气
+                </p>
+              </div>
+            </div>
+          </router-link>
         </div>
-      </router-link>
+      </li>
     </ul>
   </div>
 </template>
@@ -64,6 +75,12 @@ export default {
       return wordCount > 10000 ? parseInt(wordCount / 10000) + "万" : wordCount;
     },
   },
+  methods: {
+    toggleSelect(item) {
+      item.selected = !item.selected;
+      this.$emit('update:bookList', this.bookList);
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>
