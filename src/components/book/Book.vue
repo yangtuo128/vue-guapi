@@ -78,12 +78,12 @@
 </template>
 <script>
 import { mapState, mapMutations } from "vuex";
-import { books } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import { BOOK_PAGE } from "../store/mutationsType.js";
 import { formatDate } from "../time/time.js";
 import reader from "../sub/reader";
 import comment from "../sub/comment";
-import { book, bookCatalogue, bookRecommend } from "../api/api.js";
+
 import { Toast } from "mint-ui";
 import recommend from "../sub/Recommend";
 export default {
@@ -136,7 +136,7 @@ export default {
     ...mapMutations(["SET_HEADER_INFO", "SET_BOOK"]),
     getList() {
       Toast("加载中");
-      books(this.$route.params.id).then((res) => {
+      bookAPI.book(this.$route.params.id).then((res) => {
         if (res.status === 200) {
           this.books = this.imgUrl(res.data);
           this.SET_BOOK(this.books);

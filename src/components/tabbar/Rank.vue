@@ -61,9 +61,8 @@
 </template>
 <script>
 import moreBook from "../sub/moreBook";
-import { bookRanks } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import { Navbar } from "mint-ui";
-import { bookRank } from "../api/api.js";
 export default {
   data() {
     return {
@@ -92,7 +91,7 @@ export default {
   watch: {
     rankId: function () {
       this.bookList = [];
-      bookRanks(this.rankId).then((res) => {
+      bookAPI.bookRank(this.rankId).then((res) => {
         this.bookList = res.data.ranking.books.slice(0, 15);
       });
     },
@@ -101,14 +100,14 @@ export default {
     // 下拉加载
     loadBottom() {
       this.allLoaded = true;
-      bookRanks(this.rankId).then((res) => {
+      bookAPI.bookRank(this.rankId).then((res) => {
         this.bookList = res.data.ranking.books.slice(0, this.count * 15 + 15);
         this.count++;
         this.allLoaded = false;
       });
     },
     getRank() {
-      bookRank().then((res) => {
+      bookAPI.bookRanks().then((res) => {
         if (res.data.ok) {
           this.femaleRank = res.data.female;
           this.maleRank = res.data.male;

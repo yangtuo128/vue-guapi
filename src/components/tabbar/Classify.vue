@@ -5,7 +5,7 @@
 </template>
 <script>
 import cly from "../sub/cly";
-import { bookCly } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 export default {
   data() {
     return {
@@ -21,7 +21,7 @@ export default {
   },
   methods: {
     getBookfly() {
-      bookCly().then((res) => {
+      bookAPI.bookCly().then((res) => {
         var data = res.data;
         if (res.status === 200) {
           //通过for of 重新遍历数组

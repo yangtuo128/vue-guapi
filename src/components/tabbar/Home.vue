@@ -24,7 +24,7 @@
 <script>
 import "../../font/fonts-user";
 import search from "../sub/search";
-import {getBanner} from  "../api/api.js";
+import { bookAPI } from "../../api/api.js";
 export default {
   data() {
     return {
@@ -77,8 +77,13 @@ export default {
   },
   methods: {
      async getBook() {
-      const data = await getBanner()
-      this.bookBanner = data.data.data
+      try {
+        const data = await bookAPI.getBanner()
+        this.bookBanner = data.data || data
+      } catch (error) {
+        console.error('获取轮播图数据失败:', error)
+        this.bookBanner = []
+      }
     },
     goBanner(id) {
       this.$router.push({ name: "book", params: { id: id } });

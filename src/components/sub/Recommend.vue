@@ -25,7 +25,7 @@
   </div>
 </template>
 <script>
-import { bookRecommend } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import { coverImg } from "../time/time.js";
 export default {
   data() {
@@ -47,7 +47,7 @@ export default {
   },
   methods: {
     getCommend() {
-      bookRecommend(this.$route.params.id).then(res => {
+      bookAPI.bookRecommend(this.$route.params.id).then(res => {
         if (res.status === 200) {
           this.commentList = res.data.books;
         }

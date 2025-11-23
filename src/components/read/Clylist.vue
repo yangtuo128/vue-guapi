@@ -43,7 +43,7 @@
 </template>
 <script>
 import { Toast, instance } from "mint-ui";
-import { bookClyInfo, bookClyList } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import moreBook from "../sub/moreBook";
 export default {
   data() {
@@ -131,7 +131,7 @@ export default {
     },
     // 获取书籍数据
     getClyList(gender, type, major, minor = "", start = 0, limit = 20) {
-      bookClyInfo(gender, type, major, minor, start, limit).then((res) => {
+      bookAPI.bookClyInfo({ gender, type, major, minor, start, limit }).then((res) => {
         this.clyList = res.data.books;
       });
     },
@@ -139,14 +139,14 @@ export default {
     loadBottom() {
       this.isLoadMore = true;
       Toast({ message: "加载中", iconClass: "mui-spinner", duration: 500 });
-      bookClyInfo(
-        this.gender,
-        this.type,
-        this.major,
-        this.minor,
-        this.start * 15,
-        15
-      ).then((res) => {
+      bookAPI.bookClyInfo({
+        gender: this.gender,
+        type: this.type,
+        major: this.major,
+        minor: this.minor,
+        start: this.start * 15,
+        limit: 15
+      }).then((res) => {
         if (res.data.ok) {
           this.clyList = this.clyList.concat(res.data.books);
           this.isLoadMore = true;
@@ -161,7 +161,7 @@ export default {
     },
     loadTop() {
       // 下拉加载
-      bookClyInfo(this.gender, this.type, this.major, this.minor, 0, 15).then(
+      bookAPI.bookClyInfo({ gender: this.gender, type: this.type, major: this.major, minor: this.minor, start: 0, limit: 15 }).then(
         (res) => {
           if (res.data.ok) {
             this.clyList = res.data.books;
@@ -174,7 +174,7 @@ export default {
   beforeRouteEnter(to, from, next) {
     //   获取大类中的小类
     next((vm) => {
-      bookClyList().then((res) => {
+      bookAPI.bookClyList().then((res) => {
         res.data[vm.$route.params.gender].forEach((item) => {
           if (item.major === vm.$route.params.major) {
             vm.mins = item.mins;
