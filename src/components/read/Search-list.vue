@@ -25,7 +25,7 @@
   </div>
 </template>
 <script>
-import { bookSearch } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import search from "../sub/search";
 import moreBook from "../sub/moreBook";
 export default {
@@ -55,7 +55,7 @@ export default {
   },
   watch: {
     $route: function () {
-      bookSearch(this.value).then((res) => {
+      bookAPI.bookSearch(this.value).then((res) => {
         this.search = res.data.books.slice(0, 15);
         console.log(this.search);
         //点击后重置滚动距离
@@ -66,7 +66,7 @@ export default {
   components: { search, moreBook },
   methods: {
     getSearch() {
-      bookSearch(this.value).then((res) => {
+      bookAPI.bookSearch(this.value).then((res) => {
         res.data.keywords.map((item) => {
           item._id = item.id;
           item.selected = false;
@@ -82,7 +82,7 @@ export default {
     // 下拉加载
     loadBottom() {
       this.allLoaded = true;
-      bookSearch(this.value).then((res) => {
+      bookAPI.bookSearch(this.value).then((res) => {
         if (this.search.length === res.data.books.length) {
           this.allLoaded = false;
         }

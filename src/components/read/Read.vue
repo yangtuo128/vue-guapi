@@ -95,7 +95,7 @@
 import { mapState, mapMutations } from "vuex";
 import { MessageBox } from "mint-ui";
 import Catalogue from "../read/Catalogue.vue";
-import { bookContent, bookCatalogue, bookHy } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import { Toast } from "mint-ui";
 export default {
   components: { Catalogue },
@@ -253,7 +253,7 @@ export default {
     getIsBookrack() {
       this.show = !this.show;
     },
-    getCatalogue(id) {
+    async getCatalogue(id) {
       //  目录
       console.log("ddd----????/", this.iss);
 
@@ -261,16 +261,15 @@ export default {
       this.bookTitle = []; //push后数据叠加 现将数组数据清空
 
       var carBook = JSON.parse(window.localStorage.getItem("book"));
-      bookCatalogue(id).then((res) => {
-        //   将目录中的标题和链接拿出来
-        res.data.chapters.forEach((item) => {
-          this.bookLink.push(encodeURIComponent(item.link));
-          this.bookTitle.push(item.title);
-        });
-        this.getcontent();
+      let res = await bookAPI.bookCatalogue(id);
+      //   将目录中的标题和链接拿出来
+      res.data.chapters.forEach((item) => {
+        this.bookLink.push(encodeURIComponent(item.link));
+        this.bookTitle.push(item.title);
       });
+      this.getcontent();
     },
-    getcontent() {
+    async getcontent() {
       //  Toast('加载中')
       let bookIndexT = JSON.parse(
         window.localStorage.getItem("bookIndex") || "{}"
@@ -281,21 +280,20 @@ export default {
           : this.iss;
       var content = [];
       // 获取内容
-      bookContent(this.bookLink[this.iss]).then((res) => {
-        if (res.status === 200) {
-          var dataContent = res.data.chapter;
-          content.push({
-            cpContent: dataContent.isVip
-              ? ["vip章节，请点击换源即可免费阅读"]
-              : dataContent.cpContent
-              ? dataContent.cpContent.split("\n")
-              : dataContent.body.split("\n"),
-            title: (dataContent.title = "." ? this.bookTitle[this.iss] : dataContent.title),
-          });
-          var cont = content[0];
-          this.con = cont;
-        }
-      });
+      let res = await bookAPI.bookContent(this.bookLink[this.iss]);
+      if (res.status === 200) {
+        var dataContent = res.data.chapter;
+        content.push({
+          cpContent: dataContent.isVip
+            ? ["vip章节，请点击换源即可免费阅读"]
+            : dataContent.cpContent
+            ? dataContent.cpContent.split("\n")
+            : dataContent.body.split("\n"),
+          title: (dataContent.title = "." ? this.bookTitle[this.iss] : dataContent.title),
+        });
+        var cont = content[0];
+        this.con = cont;
+      }
     },
     // 加载上一章
     before() {
@@ -354,11 +352,10 @@ export default {
     getExchange() {
       this.dataHy = !this.dataHy;
     },
-    getBookHy(id) {
-      bookHy(id).then((res) => {
-        this.bookHyList = res.data;
-        this.getCatalogue(this.bookHyList[0]._id);
-      });
+    async getBookHy(id) {
+      let res = await bookAPI.bookHy(id);
+      this.bookHyList = res.data;
+      this.getCatalogue(this.bookHyList[0]._id);
     },
     getHy(item, i) {
       this.hyIndex = i;

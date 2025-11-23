@@ -17,7 +17,7 @@
     </div>
 </template>
 <script>
-import {bookSearch} from '../api/api.js'
+import { bookAPI } from '../api/api.js'
 export default {
     data () {
         return {

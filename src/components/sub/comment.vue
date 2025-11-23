@@ -29,7 +29,7 @@
   </div>
 </template>
 <script>
-import { bookComment } from "../api/api.js";
+import { bookAPI } from "../api/api.js";
 import { formatDate } from "../time/time.js";
 export default {
   data() {
@@ -60,7 +60,7 @@ export default {
   },
   methods: {
     loadMore() {
-      bookComment({book:this.$route.params.id,limit: this.limit}).then((res) => {
+      bookAPI.bookComment(this.$route.params.id).then((res) => {
         if (res.status === 200) {
           this.comment = res.data.reviews;
           this.limit += 5;
