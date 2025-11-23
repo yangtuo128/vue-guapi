@@ -4,6 +4,7 @@ import Home from './components/tabbar/Home.vue'
 import Classify from './components/tabbar/Classify.vue'
 import Rank from './components/tabbar/Rank.vue'
 import Bookrack from './components/tabbar/Bookrack.vue'
+import My from './components/tabbar/My.vue'
 import Book from './components/book/Book.vue'
 import Read from './components/read/Read.vue'
 // import Mvlu from './components/read/Mvlu.vue'
@@ -95,6 +96,14 @@ export default new Router({
       path: '/vip',
       name: 'vip',
       component: resolve => require(['./components/tabbar/VIP'], resolve),
+      meta: {
+        keepAlive: true // 缓存
+      }
+    },
+    {
+      path: '/my',
+      name: 'my',
+      component: My,
       meta: {
         keepAlive: true // 缓存
       }
