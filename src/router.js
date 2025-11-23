@@ -1,27 +1,27 @@
 import Vue from 'vue'
 import Router from 'vue-router'
-// import Home from './components/tabbar/Home.vue'
-// import Classify from './components/tabbar/Classify.vue'
-// import Rank from './components/tabbar/Rank.vue'
-// import Bookrack from './components/tabbar/Bookrack.vue'
-// import Book from './components/book/Book.vue'
-// import Read from './components/read/Read.vue'
+import Home from './components/tabbar/Home.vue'
+import Classify from './components/tabbar/Classify.vue'
+import Rank from './components/tabbar/Rank.vue'
+import Bookrack from './components/tabbar/Bookrack.vue'
+import Book from './components/book/Book.vue'
+import Read from './components/read/Read.vue'
 // import Mvlu from './components/read/Mvlu.vue'
-// import List from './components/read/List.vue'
-// import Clylist from './components/read/Clylist.vue'
-// import Search from './components/read/Search-list.vue'
+import List from './components/read/List.vue'
+import Clylist from './components/read/Clylist.vue'
+import Search from './components/read/Search-list.vue'
 Vue.use(Router)
 export default new Router({
   routes: [
     {
       path: '/',
       redirect: '/home',
-      component: resolve => require(['./components/tabbar/Home'], resolve)
+      component: Home
     },
     {
       path: '/home',
       name: 'home',
-      component: resolve => require(['./components/tabbar/Home'], resolve),
+      component: Home,
       meta: {
         keepAlive: true // 需要被缓存
       }
@@ -29,12 +29,12 @@ export default new Router({
     {
       path: '/classify',
       name: 'classify',
-      component: resolve => require(['./components/tabbar/Classify'], resolve)
+      component: Classify
     },
     {
       path: '/rank',
       name: 'rank',
-      component: resolve => require(['./components/tabbar/Rank'], resolve),
+      component: Rank,
       meta: {
         keepAlive: true // 需要被缓存
       }
@@ -42,13 +42,12 @@ export default new Router({
     {
       path: '/bookrack',
       name: 'bookrack',
-      component: resolve => require(['./components/tabbar/Bookrack'], resolve)
+      component: Bookrack
     },
     {
       path: '/book/:id',
       name: 'book',
-      // component: Book,
-      component: resolve => require(['./components/book/Book'], resolve),
+      component: Book,
       meta: {
         keepAlive: true // 缓存
       }
@@ -56,17 +55,17 @@ export default new Router({
     {
       path: '/read/:id',
       name: 'read',
-      component: resolve => require(['./components/read/Read'], resolve)
+      component: Read
     },
     {
       path: '/list:id',
       name: 'list',
-      component: resolve => require(['./components/read/List'], resolve)
+      component: List
     },
     {
       path: '/clylist/:major:gender',
       name: 'clylist',
-      component: resolve => require(['./components/read/Clylist'], resolve)
+      component: Clylist
       // meta: {
       //   keepAlive: true // 缓存
       // }
@@ -74,11 +73,42 @@ export default new Router({
     {
       path: '/search:val',
       name: 'search',
-      component: resolve => require(['./components/read/Search-list'], resolve)
+      component: Search
     },
-    {      path: '/user',      name: 'user',      component: resolve => require(['./components/read/User'], resolve),      meta: {        keepAlive: true // 缓存      }    },    {      path: '/message',      name: 'message',      component: resolve => require(['./components/tabbar/Message'], resolve),      meta: {        keepAlive: true // 缓存      }    },
-    {      path: '/login',      name: 'login',      component: resolve => require(['./components/read/Login'], resolve)    },
-    {      path: '/search-history',      name: 'search-history',      component: resolve => require(['./components/read/SearchHistory'], resolve)    }
+    {
+      path: '/user',
+      name: 'user',
+      component: resolve => require(['./components/read/User'], resolve),
+      meta: {
+        keepAlive: true // 缓存
+      }
+    },
+    {
+      path: '/message',
+      name: 'message',
+      component: resolve => require(['./components/tabbar/Message'], resolve),
+      meta: {
+        keepAlive: true // 缓存
+      }
+    },
+    {
+      path: '/vip',
+      name: 'vip',
+      component: resolve => require(['./components/tabbar/VIP'], resolve),
+      meta: {
+        keepAlive: true // 缓存
+      }
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: resolve => require(['./components/read/Login'], resolve)
+    },
+    {
+      path: '/search-history',
+      name: 'search-history',
+      component: resolve => require(['./components/read/SearchHistory'], resolve)
+    }
     // {
     //   path: '/',
     //   name: 'home',

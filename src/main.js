@@ -2,7 +2,7 @@ import Vue from 'vue'
 import App from './App.vue'
 import router from './router'
 import store from './components/store/index'
-// import './api/api.js'
+import './api/api.js'
 // 应用mintui
 import Mint from 'mint-ui'
 import 'mint-ui/lib/style.css'

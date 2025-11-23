@@ -52,6 +52,14 @@
           <h1>消息</h1>
         </router-link>
       </mt-tab-item>
+      <mt-tab-item>
+        <router-link :to="{ name: 'vip' }" tag="div">
+          <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-yonghu"></use>
+          </svg>
+          <h1>会员中心</h1>
+        </router-link>
+      </mt-tab-item>
     </mt-tabbar>
 
     <keep-alive>
