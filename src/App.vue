@@ -53,9 +53,17 @@
         </router-link>
       </mt-tab-item>
       <mt-tab-item>
-        <router-link :to="{ name: 'vip' }" tag="div">
+        <router-link :to="{ name: 'my' }" tag="div">
           <svg class="icon" aria-hidden="true">
             <use xlink:href="#icon-yonghu"></use>
+          </svg>
+          <h1>我的</h1>
+        </router-link>
+      </mt-tab-item>
+      <mt-tab-item>
+        <router-link :to="{ name: 'vip' }" tag="div">
+          <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-vip"></use>
           </svg>
           <h1>会员中心</h1>
         </router-link>
